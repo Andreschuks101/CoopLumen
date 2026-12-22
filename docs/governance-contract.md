@@ -167,13 +167,13 @@ Proposal creation, voting, finalization, and delegation publish typed
 transitions without polling. Each event encodes its non-topic fields as a
 Soroban `Map<Symbol, Val>` keyed by field name.
 
-| Event                         | Topics                                                             | Data map fields                                                             | Emitted by          | Condition                                                                          |
-| ----------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------- |
-| `ProposalCreatedEvent`        | `("prop_new", proposal_id: u64, proposer: Address)`                | `title: String`, `created_at: u64`, `voting_ends_at: u64`                   | `create_proposal`   | New proposal created with `Active` status.                                         |
-| `VoteCastEvent`               | `("vote_cast", proposal_id: u64, voter: Address)`                  | `choice: VoteChoice`, `weight: i128`                                        | `cast_vote`         | Ballot recorded; `weight` includes the voter's own balance plus delegated power.   |
-| `ProposalFinalizedEvent`      | `("prop_fin", proposal_id: u64)`                                   | `status: ProposalStatus`, `votes_for: i128`, `votes_against: i128`          | `finalize_proposal` | Voting window closed; `status` is `Passed` or `Rejected` (ties resolve `Rejected`). |
-| `VotingPowerDelegatedEvent`   | `("delegated", delegator: Address)`                                | `delegatee: Address`                                                        | `delegate`          | Delegation set or changed; no event is emitted if `delegatee` is unchanged.        |
-| `VotingPowerUndelegatedEvent` | `("undel", delegator: Address, former_delegatee: Address)`         | `{}` (empty map)                                                            | `undelegate`        | Active delegation revoked.                                                         |
+| Event                         | Topics                                                     | Data map fields                                                    | Emitted by          | Condition                                                                           |
+| ----------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ------------------- | ----------------------------------------------------------------------------------- |
+| `ProposalCreatedEvent`        | `("prop_new", proposal_id: u64, proposer: Address)`        | `title: String`, `created_at: u64`, `voting_ends_at: u64`          | `create_proposal`   | New proposal created with `Active` status.                                          |
+| `VoteCastEvent`               | `("vote_cast", proposal_id: u64, voter: Address)`          | `choice: VoteChoice`, `weight: i128`                               | `cast_vote`         | Ballot recorded; `weight` includes the voter's own balance plus delegated power.    |
+| `ProposalFinalizedEvent`      | `("prop_fin", proposal_id: u64)`                           | `status: ProposalStatus`, `votes_for: i128`, `votes_against: i128` | `finalize_proposal` | Voting window closed; `status` is `Passed` or `Rejected` (ties resolve `Rejected`). |
+| `VotingPowerDelegatedEvent`   | `("delegated", delegator: Address)`                        | `delegatee: Address`                                               | `delegate`          | Delegation set or changed; no event is emitted if `delegatee` is unchanged.         |
+| `VotingPowerUndelegatedEvent` | `("undel", delegator: Address, former_delegatee: Address)` | `{}` (empty map)                                                   | `undelegate`        | Active delegation revoked.                                                          |
 
 ### Execution events
 
